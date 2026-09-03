@@ -1,0 +1,404 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// ============================================================
+// ENUMS
+// ============================================================
+
+enum OrganizationRole {
+  OWNER
+  ADMIN
+  ENGINEER
+  VIEWER
+}
+
+enum MonitorStatus {
+  UP
+  DOWN
+  DEGRADED
+  PAUSED
+}
+
+enum CheckStatus {
+  SUCCESS
+  FAILURE
+}
+
+enum AlertCondition {
+  LATENCY_GT
+  ERROR_RATE_GT
+  STATUS_CODE
+  UPTIME_LT
+}
+
+enum IncidentStatus {
+  OPEN
+  RESOLVED
+}
+
+// ============================================================
+// USER
+// ============================================================
+
+model User {
+  id           String   @id @default(cuid())
+  name         String
+  email        String   @unique
+  passwordHash String
+  avatarUrl    String?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  memberships     OrganizationMember[]
+  monitorsCreated Monitor[]            @relation("MonitorCreator")
+  comments        Comment[]
+  activities      ActivityLog[]
+
+  @@index([email])
+}
+
+// ============================================================
+// ORGANIZATION / TENANT
+// ============================================================
+
+model Organization {
+  id          String  @id @default(cuid())
+  name        String
+  slug        String  @unique
+  description String?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  members      OrganizationMember[]
+  environments Environment[]
+  monitors     Monitor[]
+  monitorChecks MonitorCheck[]
+  alerts       Alert[]
+  incidents    Incident[]
+  apiKeys      ApiKey[]
+  logs         RequestLog[]
+  activities   ActivityLog[]
+
+  @@index([slug])
+}
+
+// ============================================================
+// ORGANIZATION MEMBERS
+// ============================================================
+
+model OrganizationMember {
+  id             String           @id @default(cuid())
+  role           OrganizationRole @default(ENGINEER)
+
+  userId         String
+  organizationId String
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  user         User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, organizationId])
+  @@index([organizationId])
+  @@index([userId])
+}
+
+// ============================================================
+// ENVIRONMENT
+// ============================================================
+
+model Environment {
+  id             String  @id @default(cuid())
+  name           String
+  slug           String
+  baseUrl        String?
+  description    String?
+  isActive       Boolean @default(true)
+
+  organizationId String
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+
+  monitors Monitor[]
+
+  @@unique([organizationId, slug])
+  @@index([organizationId])
+}
+
+// ============================================================
+// MONITOR
+// ============================================================
+
+model Monitor {
+  id   String @id @default(cuid())
+  name String
+  url  String
+
+  method String @default("GET")
+
+  expectedStatus Int     @default(200)
+  timeout        Int     @default(5000)
+  interval       Int     @default(60)
+
+  status MonitorStatus @default(PAUSED)
+
+  lastCheckedAt DateTime?
+  lastLatency  Int?
+  lastStatusCode Int?
+
+  environmentId String
+  organizationId String
+  createdById    String
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  environment  Environment  @relation(fields: [environmentId], references: [id], onDelete: Cascade)
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  createdBy    User         @relation("MonitorCreator", fields: [createdById], references: [id])
+
+  checks    MonitorCheck[]
+  logs      RequestLog[]
+  alerts    Alert[]
+  incidents Incident[]
+
+  @@index([organizationId])
+  @@index([environmentId])
+  @@index([status])
+  @@index([lastCheckedAt])
+}
+
+// ============================================================
+// MONITOR CHECK
+// ============================================================
+
+model MonitorCheck {
+  id String @id @default(cuid())
+
+  status     CheckStatus
+  statusCode Int?
+  latency    Int?
+  error      String?
+
+  responseSize Int?
+
+  checkedAt DateTime @default(now())
+
+  monitorId      String
+  organizationId String
+
+  monitor      Monitor      @relation(fields: [monitorId], references: [id], onDelete: Cascade)
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+
+  @@index([monitorId])
+  @@index([organizationId])
+  @@index([checkedAt])
+  @@index([status])
+}
+
+// ============================================================
+// REQUEST LOG
+// ============================================================
+
+model RequestLog {
+  id String @id @default(cuid())
+
+  method String
+  url    String
+
+  statusCode Int?
+  latency    Int?
+
+  status CheckStatus
+  error  String?
+
+  requestSize  Int?
+  responseSize Int?
+
+  userAgent String?
+  ipAddress String?
+
+  createdAt DateTime @default(now())
+
+  monitorId      String?
+  organizationId String
+
+  monitor      Monitor?     @relation(fields: [monitorId], references: [id], onDelete: SetNull)
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+
+  @@index([organizationId])
+  @@index([monitorId])
+  @@index([createdAt])
+  @@index([status])
+  @@index([statusCode])
+}
+
+// ============================================================
+// ALERT
+// ============================================================
+
+model Alert {
+  id          String @id @default(cuid())
+  name        String
+  description String?
+
+  condition AlertCondition
+
+  threshold Float?
+
+  statusCode Int?
+
+  isEnabled Boolean @default(true)
+
+  monitorId      String?
+  organizationId String
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  monitor      Monitor?     @relation(fields: [monitorId], references: [id], onDelete: Cascade)
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+
+  events AlertEvent[]
+
+  @@index([organizationId])
+  @@index([monitorId])
+  @@index([isEnabled])
+}
+
+// ============================================================
+// ALERT EVENT
+// ============================================================
+
+model AlertEvent {
+  id String @id @default(cuid())
+
+  message String
+
+  value     Float?
+  threshold Float?
+
+  triggeredAt DateTime @default(now())
+  resolvedAt  DateTime?
+
+  alertId String
+
+  alert Alert @relation(fields: [alertId], references: [id], onDelete: Cascade)
+
+  @@index([alertId])
+  @@index([triggeredAt])
+}
+
+// ============================================================
+// INCIDENT
+// ============================================================
+
+model Incident {
+  id String @id @default(cuid())
+
+  title       String
+  description String?
+
+  status IncidentStatus @default(OPEN)
+
+  startedAt  DateTime  @default(now())
+  resolvedAt DateTime?
+
+  monitorId      String
+  organizationId String
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  monitor      Monitor      @relation(fields: [monitorId], references: [id], onDelete: Cascade)
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+
+  @@index([organizationId])
+  @@index([monitorId])
+  @@index([status])
+  @@index([startedAt])
+}
+
+// ============================================================
+// API KEY
+// ============================================================
+
+model ApiKey {
+  id String @id @default(cuid())
+
+  name   String
+  prefix String
+  hash   String
+
+  lastUsedAt DateTime?
+  expiresAt  DateTime?
+
+  isRevoked Boolean @default(false)
+
+  organizationId String
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+
+  @@index([organizationId])
+  @@index([prefix])
+  @@index([isRevoked])
+}
+
+// ============================================================
+// COMMENTS
+// ============================================================
+
+model Comment {
+  id      String @id @default(cuid())
+  content String
+
+  userId String
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+// ============================================================
+// ACTIVITY LOG
+// ============================================================
+
+model ActivityLog {
+  id String @id @default(cuid())
+
+  action     String
+  entityType String
+  entityId   String?
+
+  metadata Json?
+
+  userId         String?
+  organizationId String
+
+  createdAt DateTime @default(now())
+
+  user         User?        @relation(fields: [userId], references: [id], onDelete: SetNull)
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+
+  @@index([organizationId])
+  @@index([userId])
+  @@index([entityType])
+  @@index([createdAt])
+}
