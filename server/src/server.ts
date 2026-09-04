@@ -23,6 +23,7 @@ app.use(
       if (!origin || allowedOrigins.includes(origin)) {
         return callback(null, true);
       }
+
       return callback(null, true);
     },
     credentials: true,
@@ -31,6 +32,16 @@ app.use(
 
 app.use(express.json());
 
+// Root endpoint
+app.get("/", (_req, res) => {
+  res.json({
+    success: true,
+    message: "PulseWatch API is running",
+    version: "1.0.0",
+  });
+});
+
+// Health check
 app.get("/api/health", (_req, res) => {
   res.json({
     success: true,
@@ -39,13 +50,15 @@ app.get("/api/health", (_req, res) => {
   });
 });
 
+// Routes
 app.use("/api/auth", authRoutes);
 
 app.use("/api/organization", organizationRoutes);
 
 app.use("/api/environments", environmentRoutes);
 
-app.listen(env.PORT, () => {
+// Start server
+app.listen(env.PORT, "0.0.0.0", () => {
   console.log(
     `PulseWatch API running on http://localhost:${env.PORT}`
   );
