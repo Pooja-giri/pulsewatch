@@ -207,6 +207,16 @@ export default function Topbar() {
         icon: BookOpen,
         action: () => setDocsModalOpen(true),
       },
+      {
+        id: "action-logout",
+        title: "Sign Out",
+        subtitle: "End current session and return to login page",
+        category: "Quick Actions",
+        icon: LogOut,
+        action: () => {
+          logout();
+        },
+      },
     ];
 
     const environmentItems: SearchResultItem[] = environments.map((env) => ({
@@ -230,7 +240,7 @@ export default function Topbar() {
         item.subtitle?.toLowerCase().includes(q) ||
         item.category.toLowerCase().includes(q)
     );
-  }, [searchQuery, environments, navigate]);
+  }, [searchQuery, environments, navigate, logout]);
 
   // Handle keyboard navigation in search
   const handleSearchKeyDown = (e: React.KeyboardEvent) => {
