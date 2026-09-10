@@ -50,70 +50,73 @@ export default function Login() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-950 flex">
-      <div className="hidden lg:flex lg:w-1/2 relative overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-br from-indigo-600 via-violet-700 to-slate-950" />
+    <div className="min-h-screen bg-[#0B1120] flex">
+      <div className="hidden lg:flex lg:w-1/2 relative overflow-hidden border-r border-[#263449]">
+        <div className="absolute inset-0 bg-gradient-to-br from-[#111827] via-[#0B1120] to-[#172033]" />
+        
+        {/* Subtle developer grid & glow effect */}
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_20%,rgba(99,102,241,0.15),transparent_40%),radial-gradient(circle_at_80%_80%,rgba(6,182,212,0.15),transparent_40%)]" />
 
-        <div className="relative z-10 flex flex-col justify-between p-12 text-white">
+        <div className="relative z-10 flex flex-col justify-between p-12 text-[#F8FAFC]">
           <div className="flex items-center gap-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-white/15">
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#6366F1] shadow-sm shadow-[#6366F1]/30 text-white">
               <Activity size={22} />
             </div>
 
-            <span className="text-xl font-bold">
+            <span className="text-xl font-bold tracking-tight text-[#F8FAFC]">
               PulseWatch
             </span>
           </div>
 
           <div className="max-w-lg">
-            <p className="mb-5 text-sm font-semibold uppercase tracking-[0.2em] text-indigo-200">
-              API observability
+            <p className="mb-5 text-sm font-semibold uppercase tracking-[0.2em] text-[#06B6D4]">
+              API observability & monitoring
             </p>
 
-            <h1 className="text-5xl font-bold leading-tight">
+            <h1 className="text-5xl font-bold leading-tight text-[#F8FAFC]">
               Know when your APIs
-              <span className="text-indigo-200">
+              <span className="text-[#818CF8]">
                 {" "}need attention.
               </span>
             </h1>
 
-            <p className="mt-6 text-lg leading-8 text-indigo-100">
+            <p className="mt-6 text-lg leading-8 text-[#94A3B8]">
               Monitor uptime, latency and incidents from
-              one powerful workspace.
+              one powerful developer workspace.
             </p>
           </div>
 
-          <p className="text-sm text-indigo-200">
-            PulseWatch Monitoring Platform
+          <p className="text-sm text-[#94A3B8]">
+            PulseWatch Developer Platform
           </p>
         </div>
       </div>
 
-      <div className="flex flex-1 items-center justify-center bg-slate-50 px-6 py-12">
+      <div className="flex flex-1 items-center justify-center bg-[#0B1120] px-6 py-12">
         <div className="w-full max-w-md">
-          <div className="mb-8 lg:hidden flex items-center gap-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-indigo-600 text-white">
+          <div className="mb-8 lg:hidden flex items-center justify-center gap-3">
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#6366F1] text-white shadow-sm shadow-[#6366F1]/30">
               <Activity size={22} />
             </div>
 
-            <span className="text-xl font-bold text-slate-900">
+            <span className="text-xl font-bold text-[#F8FAFC]">
               PulseWatch
             </span>
           </div>
 
-          <div className="rounded-2xl border border-slate-200 bg-white p-8 shadow-sm">
+          <div className="rounded-2xl border border-[#263449] bg-[#172033] p-8 shadow-xl">
             <div className="mb-8">
-              <h2 className="text-2xl font-bold text-slate-900">
+              <h2 className="text-2xl font-bold text-[#F8FAFC]">
                 Welcome back
               </h2>
 
-              <p className="mt-2 text-sm text-slate-500">
+              <p className="mt-2 text-sm text-[#94A3B8]">
                 Sign in to your PulseWatch workspace.
               </p>
             </div>
 
             {error && (
-              <div className="mb-5 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+              <div className="mb-5 rounded-lg border border-[#EF4444]/30 bg-[#EF4444]/10 px-4 py-3 text-sm text-[#F87171]">
                 {error}
               </div>
             )}
@@ -150,7 +153,7 @@ export default function Login() {
                   onClick={() =>
                     setShowPassword(!showPassword)
                   }
-                  className="absolute right-3 top-9 text-slate-400 hover:text-slate-600"
+                  className="absolute right-3 top-9 text-[#94A3B8] hover:text-[#F8FAFC] transition"
                 >
                   {showPassword ? (
                     <EyeOff size={18} />
@@ -169,11 +172,11 @@ export default function Login() {
               </Button>
             </form>
 
-            <p className="mt-6 text-center text-sm text-slate-500">
+            <p className="mt-6 text-center text-sm text-[#94A3B8]">
               Don't have an account?{" "}
               <Link
                 to="/register"
-                className="font-semibold text-indigo-600 hover:text-indigo-700"
+                className="font-semibold text-[#06B6D4] hover:text-[#22D3EE] transition"
               >
                 Create one
               </Link>

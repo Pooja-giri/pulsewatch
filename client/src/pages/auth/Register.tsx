@@ -67,31 +67,31 @@ export default function Register() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 flex items-center justify-center px-6 py-12">
+    <div className="min-h-screen bg-[#0B1120] flex items-center justify-center px-6 py-12">
       <div className="w-full max-w-md">
         <div className="mb-8 flex items-center justify-center gap-3">
-          <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-indigo-600 text-white">
+          <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#6366F1] text-white shadow-sm shadow-[#6366F1]/30">
             <Activity size={22} />
           </div>
 
-          <span className="text-2xl font-bold text-slate-900">
+          <span className="text-2xl font-bold tracking-tight text-[#F8FAFC]">
             PulseWatch
           </span>
         </div>
 
-        <div className="rounded-2xl border border-slate-200 bg-white p-8 shadow-sm">
+        <div className="rounded-2xl border border-[#263449] bg-[#172033] p-8 shadow-2xl">
           <div className="mb-8">
-            <h1 className="text-2xl font-bold text-slate-900">
+            <h1 className="text-2xl font-bold text-[#F8FAFC]">
               Create your workspace
             </h1>
 
-            <p className="mt-2 text-sm text-slate-500">
+            <p className="mt-2 text-sm text-[#94A3B8]">
               Start monitoring your APIs with PulseWatch.
             </p>
           </div>
 
           {error && (
-            <div className="mb-5 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+            <div className="mb-5 rounded-lg border border-[#EF4444]/30 bg-[#EF4444]/10 px-4 py-3 text-sm text-[#F87171]">
               {error}
             </div>
           )}
@@ -147,11 +147,11 @@ export default function Register() {
             </Button>
           </form>
 
-          <p className="mt-6 text-center text-sm text-slate-500">
+          <p className="mt-6 text-center text-sm text-[#94A3B8]">
             Already have an account?{" "}
             <Link
               to="/login"
-              className="font-semibold text-indigo-600"
+              className="font-semibold text-[#06B6D4] hover:text-[#22D3EE] transition"
             >
               Sign in
             </Link>

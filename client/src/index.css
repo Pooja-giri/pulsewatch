@@ -1,5 +1,23 @@
 @import "tailwindcss";
 
+@theme {
+  --color-dark-bg: #0B1120;
+  --color-dark-sidebar: #111827;
+  --color-dark-card: #172033;
+  --color-dark-card-hover: #1e293b;
+  --color-dark-border: #263449;
+  --color-dark-input: #0f172a;
+  --color-brand-primary: #6366F1;
+  --color-brand-primary-hover: #4F46E5;
+  --color-brand-cyan: #06B6D4;
+  --color-brand-cyan-hover: #0891B2;
+  --color-text-main: #F8FAFC;
+  --color-text-muted: #94A3B8;
+  --color-status-success: #22C55E;
+  --color-status-warning: #F59E0B;
+  --color-status-danger: #EF4444;
+}
+
 :root {
   font-family:
     Inter,
@@ -10,8 +28,9 @@
     "Segoe UI",
     sans-serif;
 
-  color: #0f172a;
-  background: #f8fafc;
+  color-scheme: dark;
+  color: #F8FAFC;
+  background-color: #0B1120;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
 }
@@ -22,12 +41,16 @@
 
 html {
   min-width: 320px;
+  background-color: #0B1120;
+  color: #F8FAFC;
 }
 
 body {
   margin: 0;
   min-width: 320px;
   min-height: 100vh;
+  background-color: #0B1120;
+  color: #F8FAFC;
 }
 
 button,
@@ -39,4 +62,23 @@ select {
 
 button {
   cursor: pointer;
+}
+
+/* Custom scrollbar for SaaS dark theme */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0B1120;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #263449;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #384c68;
 }

@@ -15,18 +15,18 @@ export default function Input({
   return (
     <div className="space-y-1.5">
       {label && (
-        <label className="block text-sm font-medium text-slate-700">
+        <label className="block text-sm font-medium text-[#F8FAFC]">
           {label}
         </label>
       )}
 
       <input
         {...props}
-        className={`w-full rounded-lg border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 ${className}`}
+        className={`w-full rounded-lg border border-[#263449] bg-[#111827] px-3.5 py-2.5 text-sm text-[#F8FAFC] outline-none transition placeholder:text-[#94A3B8]/50 focus:border-[#6366F1] focus:ring-2 focus:ring-[#6366F1]/20 ${className}`}
       />
 
       {error && (
-        <p className="text-xs text-red-600">
+        <p className="text-xs text-[#EF4444]">
           {error}
         </p>
       )}

@@ -12,8 +12,8 @@ export default function AppLayout() {
 
   if (loading) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-slate-50">
-        <div className="h-8 w-8 animate-spin rounded-full border-4 border-slate-200 border-t-indigo-600" />
+      <div className="flex min-h-screen items-center justify-center bg-[#0B1120]">
+        <div className="h-8 w-8 animate-spin rounded-full border-4 border-[#263449] border-t-[#6366F1]" />
       </div>
     );
   }
@@ -23,7 +23,7 @@ export default function AppLayout() {
   }
 
   return (
-    <div className="min-h-screen bg-slate-50">
+    <div className="min-h-screen bg-[#0B1120] text-[#F8FAFC]">
       <Sidebar />
 
       <div className="lg:pl-64">

@@ -16,13 +16,13 @@ export default function Button({
 }: ButtonProps) {
   const variants = {
     primary:
-      "bg-indigo-600 text-white hover:bg-indigo-700",
+      "bg-[#6366F1] text-white hover:bg-[#4F46E5] shadow-xs shadow-[#6366F1]/20",
     secondary:
-      "bg-white text-slate-700 border border-slate-200 hover:bg-slate-50",
+      "bg-[#172033] text-[#F8FAFC] border border-[#263449] hover:bg-[#1e293b] hover:border-[#384c68]",
     danger:
-      "bg-red-600 text-white hover:bg-red-700",
+      "bg-[#EF4444] text-white hover:bg-[#DC2626] shadow-xs shadow-[#EF4444]/20",
     ghost:
-      "text-slate-600 hover:bg-slate-100",
+      "text-[#94A3B8] hover:text-[#F8FAFC] hover:bg-[#172033]",
   };
 
   return (

@@ -168,38 +168,38 @@ export default function Team() {
   return (
     <div className="space-y-6">
       <div>
-        <p className="text-sm font-medium text-indigo-600">
+        <p className="text-sm font-semibold tracking-wide text-[#06B6D4]">
           Workspace
         </p>
 
-        <h1 className="mt-1 text-2xl font-bold text-slate-900">
+        <h1 className="mt-1 text-2xl font-bold text-[#F8FAFC]">
           Team
         </h1>
 
-        <p className="mt-2 text-sm text-slate-500">
+        <p className="mt-2 text-sm text-[#94A3B8]">
           Manage access to your PulseWatch workspace.
         </p>
       </div>
 
       {error && (
-        <div className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+        <div className="rounded-lg border border-[#EF4444]/30 bg-[#EF4444]/10 px-4 py-3 text-sm text-[#F87171]">
           {error}
         </div>
       )}
 
       {canManage && (
-        <div className="rounded-xl border border-slate-200 bg-white p-5">
+        <div className="rounded-xl border border-[#263449] bg-[#172033] p-5">
           <div className="mb-5 flex items-center gap-3">
-            <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-indigo-50 text-indigo-600">
+            <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#6366F1]/15 text-[#818CF8]">
               <UserPlus size={18} />
             </div>
 
             <div>
-              <h2 className="font-semibold text-slate-900">
+              <h2 className="font-semibold text-[#F8FAFC]">
                 Add team member
               </h2>
 
-              <p className="text-xs text-slate-500">
+              <p className="text-xs text-[#94A3B8]">
                 The user must already have a PulseWatch
                 account.
               </p>
@@ -221,7 +221,7 @@ export default function Team() {
             />
 
             <div>
-              <label className="mb-1.5 block text-sm font-medium text-slate-700">
+              <label className="mb-1.5 block text-sm font-medium text-[#F8FAFC]">
                 Role
               </label>
 
@@ -235,7 +235,7 @@ export default function Team() {
                     >
                   )
                 }
-                className="w-full rounded-lg border border-slate-200 bg-white px-3.5 py-2.5 text-sm outline-none focus:border-indigo-500"
+                className="w-full rounded-lg border border-[#263449] bg-[#111827] px-3.5 py-2.5 text-sm text-[#F8FAFC] outline-none focus:border-[#6366F1]"
               >
                 <option value="ADMIN">
                   Admin
@@ -263,13 +263,13 @@ export default function Team() {
         </div>
       )}
 
-      <div className="rounded-xl border border-slate-200 bg-white">
-        <div className="border-b border-slate-100 px-5 py-4">
-          <h2 className="font-semibold text-slate-900">
+      <div className="rounded-xl border border-[#263449] bg-[#172033]">
+        <div className="border-b border-[#263449] px-5 py-4">
+          <h2 className="font-semibold text-[#F8FAFC]">
             Members
           </h2>
 
-          <p className="mt-1 text-xs text-slate-500">
+          <p className="mt-1 text-xs text-[#94A3B8]">
             {members.length} member
             {members.length === 1 ? "" : "s"}
           </p>
@@ -280,19 +280,19 @@ export default function Team() {
             {[1, 2, 3].map((item) => (
               <div
                 key={item}
-                className="h-16 animate-pulse rounded-lg bg-slate-100"
+                className="h-16 animate-pulse rounded-lg border border-[#263449] bg-[#111827]"
               />
             ))}
           </div>
         ) : (
-          <div className="divide-y divide-slate-100">
+          <div className="divide-y divide-[#263449]">
             {members.map((member) => (
               <div
                 key={member.id}
-                className="flex items-center justify-between gap-4 px-5 py-4"
+                className="flex items-center justify-between gap-4 px-5 py-4 transition hover:bg-[#111827]/40"
               >
                 <div className="flex min-w-0 items-center gap-3">
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-indigo-100 text-sm font-bold text-indigo-700">
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#6366F1]/30 bg-[#6366F1]/20 text-sm font-bold text-[#818CF8]">
                     {member.user.name
                       .split(" ")
                       .map((part) => part[0])
@@ -302,11 +302,11 @@ export default function Team() {
                   </div>
 
                   <div className="min-w-0">
-                    <p className="truncate text-sm font-semibold text-slate-900">
+                    <p className="truncate text-sm font-semibold text-[#F8FAFC]">
                       {member.user.name}
                     </p>
 
-                    <div className="mt-1 flex items-center gap-1.5 text-xs text-slate-400">
+                    <div className="mt-1 flex items-center gap-1.5 text-xs text-[#94A3B8]">
                       <Mail size={12} />
                       {member.user.email}
                     </div>
@@ -315,7 +315,7 @@ export default function Team() {
 
                 <div className="flex shrink-0 items-center gap-3">
                   {member.role === "OWNER" ? (
-                    <span className="rounded-full bg-indigo-50 px-3 py-1 text-xs font-semibold text-indigo-700">
+                    <span className="rounded-full border border-[#6366F1]/30 bg-[#6366F1]/15 px-3 py-1 text-xs font-semibold text-[#818CF8]">
                       OWNER
                     </span>
                   ) : canManage ? (
@@ -331,7 +331,7 @@ export default function Team() {
                             >
                           )
                         }
-                        className="rounded-lg border border-slate-200 bg-white px-2.5 py-2 text-xs font-medium outline-none"
+                        className="rounded-lg border border-[#263449] bg-[#111827] px-2.5 py-2 text-xs font-medium text-[#F8FAFC] outline-none focus:border-[#6366F1]"
                       >
                         <option value="ADMIN">
                           ADMIN
@@ -350,13 +350,13 @@ export default function Team() {
                         onClick={() =>
                           removeMember(member)
                         }
-                        className="rounded-lg p-2 text-slate-400 hover:bg-red-50 hover:text-red-600"
+                        className="rounded-lg p-2 text-[#94A3B8] hover:bg-[#EF4444]/15 hover:text-[#EF4444] transition"
                       >
                         <Trash2 size={16} />
                       </button>
                     </>
                   ) : (
-                    <span className="rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-600">
+                    <span className="rounded-full border border-[#263449] bg-[#111827] px-3 py-1 text-xs font-semibold text-[#94A3B8]">
                       {member.role}
                     </span>
                   )}

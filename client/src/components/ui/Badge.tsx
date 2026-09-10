@@ -6,6 +6,7 @@ export type BadgeVariant =
   | "warning"
   | "danger"
   | "info"
+  | "cyan"
   | "neutral";
 
 export type BadgeSize = "sm" | "md";
@@ -17,12 +18,13 @@ interface BadgeProps extends HTMLAttributes<HTMLSpanElement> {
 }
 
 const variantStyles: Record<BadgeVariant, string> = {
-  default: "bg-indigo-50 text-indigo-700 border border-indigo-100",
-  success: "bg-emerald-50 text-emerald-700 border border-emerald-100",
-  warning: "bg-amber-50 text-amber-700 border border-amber-100",
-  danger: "bg-red-50 text-red-700 border border-red-100",
-  info: "bg-blue-50 text-blue-700 border border-blue-100",
-  neutral: "bg-slate-100 text-slate-600 border border-slate-200",
+  default: "bg-[#6366F1]/15 text-[#818CF8] border border-[#6366F1]/30",
+  success: "bg-[#22C55E]/15 text-[#4ADE80] border border-[#22C55E]/30",
+  warning: "bg-[#F59E0B]/15 text-[#FBBF24] border border-[#F59E0B]/30",
+  danger: "bg-[#EF4444]/15 text-[#F87171] border border-[#EF4444]/30",
+  info: "bg-[#06B6D4]/15 text-[#22D3EE] border border-[#06B6D4]/30",
+  cyan: "bg-[#06B6D4]/15 text-[#22D3EE] border border-[#06B6D4]/30",
+  neutral: "bg-[#172033] text-[#94A3B8] border border-[#263449]",
 };
 
 const sizeStyles: Record<BadgeSize, string> = {
