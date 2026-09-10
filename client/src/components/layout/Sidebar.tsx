@@ -292,6 +292,7 @@ export default function Sidebar() {
                   onClick={() => {
                     setPlatformMenuOpen(false);
                     logout();
+                    navigate("/login");
                   }}
                   className="mt-1 flex w-full items-center gap-2 rounded-lg px-2.5 py-1.5 text-xs font-semibold text-[#EF4444] hover:bg-[#EF4444]/15 transition"
                 >

@@ -147,8 +147,6 @@ export function AuthProvider({
     setUser(null);
     setOrganization(null);
     setRole(null);
-
-    window.location.replace("/login");
   };
 
   return (
