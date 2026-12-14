@@ -1,8 +1,7 @@
-import "dotenv/config";
+import { env } from "./config/env";
 import express from "express";
 import cors from "cors";
 
-import { env } from "./config/env";
 import authRoutes from "./routes/auth.routes";
 import organizationRoutes from "./routes/organization.routes";
 import environmentRoutes from "./routes/environment.routes";
